@@ -1,0 +1,57 @@
+{
+  "upstream_repo": "https://github.com/Imbad0202/academic-research-skills.git",
+  "upstream_version": "3.24.5",
+  "upstream_commit": "97ae9e7961b6efd1faf6b3b9161c8460fa3dccd0",
+  "upstream_commit_date": "2026-12-02T23:59:02+08:00",
+  "synced_at": "2026-12-04T06:14:48+00:00",
+  "skills": [
+    "academic-paper",
+    "academic-paper-reviewer",
+    "academic-pipeline",
+    "deep-research",
+    "sr-screener"
+  ],
+  "agents": [
+    {
+      "file": "report_compiler_agent.md",
+      "name": "report-compiler-agent",
+      "tools": [
+        "read_file",
+        "write_file",
+        "edit_file"
+      ]
+    },
+    {
+      "file": "research_architect_agent.md",
+      "name": "research-architect-agent",
+      "tools": [
+        "read_file",
+        "write_file",
+        "edit_file"
+      ]
+    },
+    {
+      "file": "screening_reviewer_agent.md",
+      "name": "screening-reviewer-agent",
+      "tools": [
+        "read_file"
+      ]
+    },
+    {
+      "file": "synthesis_agent.md",
+      "name": "synthesis-agent",
+      "tools": [
+        "read_file",
+        "write_file",
+        "edit_file"
+      ]
+    }
+  ],
+  "stats": {
+    "skill_files": 200,
+    "shared_files": 155,
+    "script_files": 275,
+    "doc_files": 120,
+    "markdown_link_rewrites": 21
+  }
+}

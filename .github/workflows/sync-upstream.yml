@@ -1,0 +1,90 @@
+name: Sync Upstream ARS
+
+on:
+  schedule:
+    # Weekly on Monday at 02:00 UTC
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Optional upstream tag, branch, or commit SHA (defaults to upstream default branch)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Record previous upstream state
+        id: prev
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+
+          p = Path("UPSTREAM.json")
+          if p.is_file():
+              data = json.loads(p.read_text(encoding="utf-8"))
+              print(f"commit={data.get('upstream_commit', '')}")
+              print(f"version={data.get('upstream_version', '')}")
+          else:
+              print("commit=")
+              print("version=")
+          PY
+
+      - name: Sync from upstream and validate
+        env:
+          UPSTREAM_REF: ${{ inputs.ref }}
+        run: |
+          if [ -n "$UPSTREAM_REF" ]; then
+            python3 tools/sync_from_repo.py --ref "$UPSTREAM_REF"
+          else
+            python3 tools/sync_from_repo.py
+          fi
+
+      - name: Detect meaningful changes
+        id: diff
+        run: |
+          NEW_COMMIT=$(python3 -c 'import json; print(json.load(open("UPSTREAM.json"))["upstream_commit"])')
+          NEW_VERSION=$(python3 -c 'import json; print(json.load(open("UPSTREAM.json"))["upstream_version"])')
+          echo "commit=${NEW_COMMIT}" >> "$GITHUB_OUTPUT"
+          echo "version=${NEW_VERSION}" >> "$GITHUB_OUTPUT"
+
+          # Ignore timestamp-only churn in UPSTREAM.json when upstream commit and content are unchanged.
+          CONTENT_CHANGES=$(git status --porcelain -- ':!UPSTREAM.json')
+          if [ "${NEW_COMMIT}" = "${{ steps.prev.outputs.commit }}" ] && [ -z "${CONTENT_CHANGES}" ]; then
+            git checkout -- UPSTREAM.json
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No upstream or build changes detected."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Changes detected: ${{ steps.prev.outputs.version }} -> ${NEW_VERSION} (${NEW_COMMIT:0:10})"
+          fi
+
+      - name: Create Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/sync-upstream-${{ steps.diff.outputs.version }}
+          delete-branch: true
+          commit-message: "chore: sync upstream academic-research-skills v${{ steps.diff.outputs.version }}"
+          title: "chore: sync upstream academic-research-skills v${{ steps.diff.outputs.version }}"
+          body: |
+            Automated sync from [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills).
+
+            - **Previous**: `v${{ steps.prev.outputs.version }}` (`${{ steps.prev.outputs.commit }}`)
+            - **Updated**: `v${{ steps.diff.outputs.version }}` (`${{ steps.diff.outputs.commit }}`)
+            - **Validation**: `tools/sync_from_repo.py` built and passed all manifest, frontmatter, rule-size, and relative-link checks.

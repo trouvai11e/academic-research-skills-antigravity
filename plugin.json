@@ -1,0 +1,21 @@
+{
+  "name": "academic-research-skills",
+  "displayName": "Academic Research Skills",
+  "version": "3.24.5",
+  "description": "Antigravity native plugin port of Academic Research Skills (upstream v3.24.5): contract-audited academic research pipeline (research -> write -> review -> revise -> finalize) with 5 core skills, 35 modes, 4 role-restricted subagents, and deterministic citation/integrity verification scripts.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "用 academic-paper 的 plan 模式帮我规划一篇学术论文的章节结构",
+    "用 deep-research 对我的研究主题做系统性文献调研并核查来源",
+    "用 academic-paper-reviewer 对我的论文草稿进行多视角模拟同行评审"
+  ],
+  "author": {
+    "name": "Cheng-I Wu",
+    "url": "https://github.com/Imbad0202"
+  },
+  "homepage": "https://github.com/trouvai11e/academic-research-skills-antigravity",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trouvai11e/academic-research-skills-antigravity"
+  }
+}

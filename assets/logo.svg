@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="ars-bg" x1="16" y1="14" x2="112" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="ars-accent" x1="40" y1="32" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square badge with ~10% outer margin -->
+  <rect x="13" y="13" width="102" height="102" rx="24" fill="url(#ars-bg)" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Open academic book pages -->
+  <path d="M31 44C31 40.686 33.686 38 37 38H55C60.523 38 64 41.5 64 47V88C64 84 60 81.5 54 81.5H37C33.686 81.5 31 78.814 31 75.5V44Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M97 44C97 40.686 94.314 38 91 38H73C67.477 38 64 41.5 64 47V88C64 84 68 81.5 74 81.5H91C94.314 81.5 97 78.814 97 75.5V44Z" fill="#E0F2FE" fill-opacity="0.95"/>
+  <!-- Spine -->
+  <path d="M64 46V88" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Citation lines on left page -->
+  <path d="M40 51H55" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M40 60H53" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M40 69H51" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+  <!-- Verification checkmark + sparkle on right page -->
+  <circle cx="80.5" cy="60" r="10.5" fill="url(#ars-accent)"/>
+  <path d="M75.5 60.2L79 63.7L86 56.5" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom scholarly ribbon -->
+  <path d="M48 95H80" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

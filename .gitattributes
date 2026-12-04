@@ -1,0 +1,7 @@
+# Enforce LF line endings across Windows and Linux runners to avoid noisy sync diffs
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
