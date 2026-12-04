@@ -6,9 +6,11 @@
 
 ---
 
-## 快速安装 / Quick Install
+## 快速安装
 
-### 方式 1：直接克隆到 Antigravity 插件目录（推荐新机器使用）
+### 方式 1：直接克隆到 Antigravity 插件目录
+
+Linux/MacOS：
 
 ```bash
 git clone https://github.com/trouvai11e/academic-research-skills-antigravity.git \
@@ -22,22 +24,21 @@ git clone https://github.com/trouvai11e/academic-research-skills-antigravity.git
   "$HOME\.gemini\config\plugins\academic-research-skills"
 ```
 
-### 方式 2：克隆到独立开发目录 + 一键安装同步
+### 方式 2：克隆到本地目录 + 一键安装同步
 
 ```bash
 git clone https://github.com/trouvai11e/academic-research-skills-antigravity.git
 cd academic-research-skills-antigravity
 uv run tools/sync_from_repo.py --check-only --install
-# 无 uv 时可回退：python3 tools/sync_from_repo.py --check-only --install
+# 无 uv 时可回退：
+python3 tools/sync_from_repo.py --check-only --install
 ```
 
-> 说明：Windows 下 Antigravity 不会遍历目录联接（Junction），因此 `--install` 在 Windows 上默认执行干净的目录复制；macOS / Linux 默认创建符号链接（均可通过 `--install-mode copy|link` 手动覆盖）。
-
-安装完成后无需重启，下一轮对话即可自动加载；你也可以在 Antigravity 的 Customizations / Plugins 页面随时一键启用或禁用。
+安装完成后最好重启一下 Antigravity。可以在 Antigravity 的 Plugins 页面随时一键启用或禁用。
 
 ---
 
-## 插件包含内容 / What's Included
+## 插件包含内容
 
 | 组件 | 内容 | 说明 |
 | :--- | :--- | :--- |
@@ -49,7 +50,7 @@ uv run tools/sync_from_repo.py --check-only --install
 
 ---
 
-## 与 Claude Code 原版的差异（控制边界说明）
+## 与 Claude Code 原版的差异
 
 为了遵循上游项目诚实披露控制能力的原则，明确列出本移植版与 Claude Code 原生插件的差异：
 
@@ -61,7 +62,7 @@ uv run tools/sync_from_repo.py --check-only --install
 
 ---
 
-## 从上游同步更新 / Syncing from Upstream
+## 从上游同步更新
 
 ```bash
 # 1. 默认浅克隆上游 GitHub 最新版本并校验
@@ -79,13 +80,14 @@ uv run tools/sync_from_repo.py --source ../academic-research-skills
 uv run tools/sync_from_repo.py --check-only
 ```
 
-本仓库还配置了 [`.github/workflows/sync-upstream.yml`](.github/workflows/sync-upstream.yml)，每周自动检查上游更新；当上游有新提交或构建产物发生变化时，会自动提交 PR 供审核合并。当前同步的上游版本与 commit SHA 记录在 [`UPSTREAM.json`](UPSTREAM.json)。
+本仓库还配置了 [`.github/workflows/sync-upstream.yml`](.github/workflows/sync-upstream.yml)，每周自动检查上游更新。当上游有新提交或构建产物发生变化时，会自动提交 PR 供审核合并。当前同步的上游版本与 commit SHA 记录在 [`UPSTREAM.json`](UPSTREAM.json)。
 
 ---
 
-## 许可与署名 / License & Attribution
+## License & Attribution
 
 - **Upstream Author**: Cheng-I Wu ([Imbad0202](https://github.com/Imbad0202))
 - **Upstream Repository**: <https://github.com/Imbad0202/academic-research-skills>
 - **License**: Creative Commons Attribution-NonCommercial 4.0 International (**CC-BY-NC-4.0**). See [`LICENSE`](LICENSE), [`NOTICE.md`](NOTICE.md), and [`CITATION.cff`](CITATION.cff).
 - **Port Changes**: Repackaged into Antigravity native plugin layout (`plugin.json`, `skills/`, `agents/`, `rules/AGENTS.md`, `assets/logo.svg`), rewrote cross-directory relative Markdown links for `skills/<name>/`, mapped subagent tool allowlists to Antigravity native tool names, pruned test/eval fixtures, omitted Claude Code-specific `hooks/` and `commands/`, and added automated upstream sync tooling (`tools/sync_from_repo.py`).
+- **Porting Assistant**: [Google Antigravity](https://github.com/google-antigravity)
