@@ -1,8 +1,8 @@
 {
   "name": "academic-research-skills",
   "displayName": "Academic Research Skills",
-  "version": "3.24.5",
-  "description": "Antigravity native plugin port of Academic Research Skills (upstream v3.24.5): contract-audited academic research pipeline (research -> write -> review -> revise -> finalize) with 5 core skills, 35 modes, 4 role-restricted subagents, and deterministic citation/integrity verification scripts.",
+  "version": "3.24.6",
+  "description": "Antigravity native plugin port of Academic Research Skills (upstream v3.24.6): contract-audited academic research pipeline (research -> write -> review -> revise -> finalize) with 5 core skills, 35 modes, 4 role-restricted subagents, and deterministic citation/integrity verification scripts.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "用 academic-paper 的 plan 模式帮我规划一篇学术论文的章节结构",
