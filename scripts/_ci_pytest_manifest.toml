@@ -205,6 +205,10 @@ id = "v3.10-182-verification-gate"
 path = "scripts/test_verification_gate.py"
 
 [[pytest]]
+id = "1232-doi-authority-client"
+path = "scripts/test_doi_authority_client.py"
+
+[[pytest]]
 id = "v3.10-182-arxiv-client"
 path = "scripts/test_arxiv_client.py"
 
@@ -827,6 +831,22 @@ path = "tests/test_pipeline_pdf_cjk_1184.py"
 [[pytest]]
 id = "1238-attribution-report-section"
 path = "scripts/test_1238_attribution_report_section.py"
+
+[[pytest]]
+id = "1239-numbered-style-unconfirmed"
+path = "tests/test_citation_numbered_style_1239.py"
+
+[[pytest]]
+id = "1250-step2-citation-keys"
+path = "tests/test_citation_step2_keys_1250.py"
+
+[[pytest]]
+id = "1274-report-only-revision-deliverables"
+path = "tests/test_citation_report_only_revision_1274.py"
+
+[[pytest]]
+id = "1295-citation-reference-alignment"
+path = "tests/test_citation_reference_alignment_1295.py"
 
 [[pytest]]
 id = "1137-source-verification-agent-spec"
