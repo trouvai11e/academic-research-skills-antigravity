@@ -1,4 +1,4 @@
-# Academic Research Skills (ARS v3.24.6 — Antigravity Native Plugin)
+# Academic Research Skills (ARS v3.24.7 — Antigravity Native Plugin)
 
 This plugin bundles the five core Academic Research Skills (`deep-research`, `academic-paper`, `academic-paper-reviewer`, `academic-pipeline`, `sr-screener`), four role-restricted subagents, shared protocols, and deterministic Python verification scripts.
 
