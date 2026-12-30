@@ -1,9 +1,9 @@
 {
   "upstream_repo": "https://github.com/Imbad0202/academic-research-skills.git",
   "upstream_version": "3.24.7",
-  "upstream_commit": "96b59ed8bc5454e3409c4c475c612df37d47d083",
-  "upstream_commit_date": "2026-12-24T15:18:05+08:00",
-  "synced_at": "2026-12-24T07:48:03+00:00",
+  "upstream_commit": "5eb1e98ca6b98bbf47069ef25896ec1c675ea070",
+  "upstream_commit_date": "2026-12-26T20:09:42+08:00",
+  "synced_at": "2026-12-28T09:08:48+00:00",
   "skills": [
     "academic-paper",
     "academic-paper-reviewer",
@@ -51,7 +51,7 @@
     "skill_files": 200,
     "shared_files": 155,
     "script_files": 282,
-    "doc_files": 121,
+    "doc_files": 125,
     "markdown_link_rewrites": 22
   }
 }
